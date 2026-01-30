@@ -1,0 +1,545 @@
+/*
+ * Supernote Nomad Optimized Stylesheet
+ *
+ * Optimized for:
+ * - 10.2" e-ink display (1872 x 1404 px, 227 PPI)
+ * - High contrast for e-ink readability
+ * - Comfortable reading with appropriate font sizes
+ * - Clean, simple layout without complex elements
+ */
+
+/* Default: Portrait orientation */
+@page {
+    size: 157mm 210mm;  /* Custom size close to A5, matches Nomad aspect ratio */
+    margin: 15mm 12mm 15mm 12mm;
+
+    @bottom-center {
+        content: counter(page);
+        font-family: "Georgia", serif;
+        font-size: 10pt;
+        color: #333;
+    }
+}
+
+@page :first {
+    @bottom-center {
+        content: none;
+    }
+}
+
+/* Landscape orientation for wide content */
+@page landscape {
+    size: 210mm 157mm;  /* Rotated dimensions */
+    margin: 12mm 15mm 12mm 15mm;
+}
+
+/* Landscape mode for entire document */
+body.orientation-landscape {
+    /* All pages landscape */
+}
+
+body.orientation-landscape ~ * {
+    page: landscape;
+}
+
+/* Landscape section marker */
+.landscape-section {
+    page: landscape;
+    page-break-before: always;
+}
+
+.portrait-section {
+    page: auto;
+    page-break-before: always;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 12pt;
+}
+
+body {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #000;
+    background-color: #fff;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    hyphens: auto;
+    text-align: justify;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Helvetica Neue", "Arial", sans-serif;
+    font-weight: bold;
+    color: #000;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    text-align: left;
+    /* Keep headings with following content - avoid orphaned headings */
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+
+h1 {
+    font-size: 1.8em;
+    border-bottom: 2px solid #000;
+    padding-bottom: 0.3em;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 1.5em;
+    border-bottom: 1px solid #666;
+    padding-bottom: 0.2em;
+}
+
+h3 {
+    font-size: 1.25em;
+}
+
+h4 {
+    font-size: 1.1em;
+}
+
+h5, h6 {
+    font-size: 1em;
+}
+
+/* Keep-together groups (heading + content) */
+.keep-together {
+    page-break-inside: avoid;
+}
+
+/* Section-based page break control */
+.section {
+    /* Base section styling */
+}
+
+/* Major sections (H1) - page break before */
+.section-major {
+    page-break-before: always;
+    margin-top: 0;
+}
+
+/* Sub sections (H2) - page break before */
+.section-sub {
+    page-break-before: always;
+    margin-top: 0;
+}
+
+/* Short sections - try to keep together on same page */
+.section-short {
+    page-break-inside: avoid;
+}
+
+/* Prevent breaking inside these section types */
+.section-h3,
+.section-h4,
+.section-h5,
+.section-h6 {
+    page-break-inside: avoid;
+}
+
+/* Intro content before first heading */
+.section-intro {
+    page-break-after: avoid;
+}
+
+/* Paragraphs */
+p {
+    margin: 0 0 1em 0;
+    orphans: 3;
+    widows: 3;
+}
+
+/* Links - styled for print/e-ink (no underline needed) */
+a {
+    color: #000;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Lists */
+ul, ol {
+    margin: 0 0 1em 0;
+    padding-left: 1.5em;
+    /* Avoid breaking short lists */
+    orphans: 2;
+    widows: 2;
+}
+
+li {
+    margin-bottom: 0.3em;
+}
+
+li > ul, li > ol {
+    margin-top: 0.3em;
+    margin-bottom: 0;
+}
+
+/* Blockquotes */
+blockquote {
+    margin: 1em 0;
+    padding: 0.5em 1em;
+    border-left: 4px solid #333;
+    background-color: #f5f5f5;
+    font-style: italic;
+    /* Try to keep blockquotes together */
+    page-break-inside: avoid;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* Code */
+code {
+    font-family: "Courier New", "Consolas", monospace;
+    font-size: 0.9em;
+    background-color: #f0f0f0;
+    padding: 0.1em 0.3em;
+    border-radius: 2px;
+}
+
+pre {
+    font-family: "Courier New", "Consolas", monospace;
+    font-size: 0.85em;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 1em;
+    margin: 1em 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    page-break-inside: avoid;
+}
+
+pre code {
+    background-color: transparent;
+    padding: 0;
+    font-size: inherit;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+    font-size: 0.95em;
+    /* Try to keep small tables together on same page */
+    page-break-inside: avoid;
+}
+
+/* Repeat table header on each page */
+thead {
+    display: table-header-group;
+}
+
+tfoot {
+    display: table-footer-group;
+}
+
+/* Prevent row from being split across pages */
+tr {
+    page-break-inside: avoid;
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 0.5em 0.75em;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+th {
+    background-color: #e0e0e0;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Horizontal rules */
+hr {
+    border: none;
+    border-top: 1px solid #666;
+    margin: 2em 0;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1em auto;
+    page-break-inside: avoid;
+}
+
+/* Definition lists */
+dl {
+    margin: 1em 0;
+}
+
+dt {
+    font-weight: bold;
+    margin-top: 0.5em;
+}
+
+dd {
+    margin-left: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+/* Task lists (GitHub-style checkboxes) */
+ul.task-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+li.task-list-item {
+    position: relative;
+    padding-left: 1.5em;
+}
+
+li.task-list-item input[type="checkbox"] {
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+}
+
+/* Footnotes */
+.footnote {
+    font-size: 0.85em;
+}
+
+.footnote-ref {
+    vertical-align: super;
+    font-size: 0.75em;
+}
+
+/* Table of Contents */
+.toc {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 1em 1.5em;
+    margin: 1em 0;
+}
+
+.toc ul {
+    list-style-type: none;
+    padding-left: 1em;
+}
+
+.toc > ul {
+    padding-left: 0;
+}
+
+.toc a {
+    text-decoration: none;
+}
+
+/* Page breaks */
+.page-break {
+    page-break-after: always;
+}
+
+/* Avoid breaks inside these elements */
+figure, blockquote, pre, table {
+    page-break-inside: avoid;
+}
+
+/* Keep headers with following content */
+h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+}
+
+/* Info boxes (converted from ASCII art) */
+.info-box {
+    background-color: #f9f9f9;
+    border: 2px solid #333;
+    padding: 1em;
+    margin: 1em 0;
+    page-break-inside: avoid;
+}
+
+.box-title {
+    font-family: "Helvetica Neue", "Arial", sans-serif;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-align: center;
+    padding: 0.5em 0;
+    margin-bottom: 0.5em;
+    border-bottom: 1px solid #666;
+}
+
+.box-row {
+    margin: 0.3em 0;
+    display: flex;
+}
+
+.box-key {
+    font-weight: bold;
+    min-width: 200px;
+}
+
+.box-value {
+    flex: 1;
+}
+
+.box-content {
+    margin: 0.3em 0;
+    padding-left: 0.5em;
+}
+
+.box-item {
+    margin: 0.2em 0;
+    padding-left: 1em;
+}
+
+/* ASCII art tables */
+.ascii-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5em 0;
+    font-size: 0.9em;
+}
+
+.ascii-table thead {
+    display: table-header-group;
+}
+
+.ascii-table tr {
+    page-break-inside: avoid;
+}
+
+.ascii-table th,
+.ascii-table td {
+    border: 1px solid #333;
+    padding: 0.4em 0.6em;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.ascii-table th {
+    background-color: #e0e0e0;
+    font-weight: bold;
+}
+
+.ascii-table tr:nth-child(even) {
+    background-color: #f5f5f5;
+}
+
+/* Nested info boxes */
+.info-box .info-box {
+    border-width: 1px;
+    margin: 0.5em 0;
+}
+
+/* Complex ASCII diagrams (Business Model Canvas, etc.) */
+.ascii-diagram {
+    font-family: "Menlo", "Monaco", "Courier New", monospace;
+    font-size: 0.65em;
+    line-height: 1.15;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 0.8em;
+    margin: 1em 0;
+    overflow-x: auto;
+    white-space: pre;
+    page-break-inside: avoid;
+}
+
+body.font-compact .ascii-diagram {
+    font-size: 0.55em;
+    line-height: 1.1;
+    padding: 0.5em;
+}
+
+/* Canvas/multi-column converted boxes */
+.canvas-box {
+    column-count: 2;
+    column-gap: 1.5em;
+    column-rule: 1px solid #ddd;
+}
+
+.canvas-box h4.section-title {
+    font-size: 0.9em;
+    font-weight: bold;
+    background-color: #e8e8e8;
+    padding: 0.3em 0.5em;
+    margin: 0.8em 0 0.3em 0;
+    break-inside: avoid;
+    column-span: none;
+}
+
+.canvas-box .box-item,
+.canvas-box .box-content {
+    font-size: 0.85em;
+    margin: 0.15em 0;
+    padding-left: 0.5em;
+}
+
+body.font-compact .canvas-box {
+    column-count: 3;
+    font-size: 0.8em;
+}
+
+body.font-compact .canvas-box h4.section-title {
+    font-size: 0.8em;
+    padding: 0.2em 0.4em;
+}
+
+/* Font size variants */
+body.font-small {
+    font-size: 10pt;
+}
+
+body.font-small h1 { font-size: 1.6em; }
+body.font-small h2 { font-size: 1.35em; }
+body.font-small h3 { font-size: 1.15em; }
+body.font-small table { font-size: 0.85em; }
+body.font-small .info-box { font-size: 0.9em; }
+body.font-small .ascii-table { font-size: 0.8em; }
+
+body.font-compact {
+    font-size: 9pt;
+    line-height: 1.4;
+}
+
+body.font-compact h1 { font-size: 1.5em; }
+body.font-compact h2 { font-size: 1.25em; }
+body.font-compact h3 { font-size: 1.1em; }
+body.font-compact table { font-size: 0.8em; }
+body.font-compact .info-box { font-size: 0.85em; padding: 0.7em; }
+body.font-compact .ascii-table { font-size: 0.75em; }
+body.font-compact pre { font-size: 0.75em; padding: 0.7em; }
+body.font-compact blockquote { padding: 0.4em 0.8em; }
+
+/* Compact mode: more content per page, can keep more together */
+body.font-compact p { orphans: 4; widows: 4; }
+body.font-compact ul, body.font-compact ol { orphans: 3; widows: 3; }
+
+/* Small mode: slightly stricter orphans/widows */
+body.font-small p { orphans: 4; widows: 4; }
+body.font-small ul, body.font-small ol { orphans: 3; widows: 3; }
+
+/* Print optimizations */
+@media print {
+    body {
+        background-color: #fff;
+        color: #000;
+    }
+
+    a {
+        color: #000;
+    }
+}
